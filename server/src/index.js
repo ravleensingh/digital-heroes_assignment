@@ -7,6 +7,9 @@ const path = require('path');
 
 const app = express();
 
+// Trust proxy headers from Render (required for express-rate-limit with X-Forwarded-For)
+app.set('trust proxy', 1);
+
 // Security & CORS
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(cors({
