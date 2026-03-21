@@ -13,7 +13,8 @@ const signup = async (req, res) => {
     }
     const hashedPassword = await hashPassword(password);
     const otp = await createOTP(email, 'signup', { name, password: hashedPassword });
-    await sendOTPEmail(email, otp, 'signup');
+    // Send email in background (non-blocking)
+    sendOTPEmail(email, otp, 'signup').catch(err => console.error('Email send failed:', err));
     res.status(201).json({ message: 'Verification code sent to your email', email });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -66,7 +67,8 @@ const forgotPassword = async (req, res) => {
     const user = await User.findOne({ email });
     if (!user) return res.status(400).json({ error: 'No account with that email' });
     const otp = await createOTP(email, 'password-reset');
-    await sendOTPEmail(email, otp, 'password-reset');
+    // Send email in background (non-blocking)
+    sendOTPEmail(email, otp, 'password-reset').catch(err => console.error('Email send failed:', err));
     res.json({ message: 'Reset code sent to your email' });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -99,7 +101,8 @@ const getProfile = async (req, res) => {
 const requestProfileOTP = async (req, res) => {
   try {
     const otp = await createOTP(req.user.email, 'profile-update');
-    await sendOTPEmail(req.user.email, otp, 'profile-update');
+    // Send email in background (non-blocking)
+    sendOTPEmail(req.user.email, otp, 'profile-update').catch(err => console.error('Email send failed:', err));
     res.json({ message: 'Confirmation code sent to your email' });
   } catch (err) {
     res.status(500).json({ error: err.message });
