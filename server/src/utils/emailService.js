@@ -1,13 +1,13 @@
-const sgMail = require('@sendgrid/mail');
+const { Resend } = require('resend');
 
-if (!process.env.SENDGRID_API_KEY) {
-  throw new Error('SENDGRID_API_KEY is missing in environment variables');
+if (!process.env.RESEND_API_KEY) {
+  throw new Error('RESEND_API_KEY is missing in environment variables');
 }
 if (!process.env.EMAIL_FROM) {
   throw new Error('EMAIL_FROM is missing in environment variables');
 }
 
-sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const baseTemplate = (content) => `
 <!DOCTYPE html>
@@ -60,13 +60,13 @@ const sendOTPEmail = async (email, otp, type) => {
 
   const config = configs[type] || configs.signup;
   const msg = {
-    to: email,
     from: process.env.EMAIL_FROM,
+    to: email,
     subject: config.subject,
     html: baseTemplate(config.body)
   };
 
-  return sgMail.send(msg)
+  return resend.emails.send(msg)
     .then(() => {
       console.log('OTP email sent', { to: email });
     })
@@ -83,13 +83,13 @@ const sendDrawResultEmail = async (email, name, drawData) => {
     <p style="color:#9ca3af;margin:0">Log in to your dashboard to check your results.</p>`;
 
   const msg = {
-    to: email,
     from: process.env.EMAIL_FROM,
+    to: email,
     subject: `Draw Results — ${drawData.month}/${drawData.year}`,
     html: baseTemplate(body)
   };
 
-  return sgMail.send(msg)
+  return resend.emails.send(msg)
     .then(() => {
       console.log('Draw result email sent', { to: email });
     })
@@ -105,13 +105,13 @@ const sendWinnerEmail = async (email, name, prize) => {
     <p style="color:#9ca3af;margin:0">Please log in to your dashboard to submit your verification proof and claim your prize.</p>`;
 
   const msg = {
-    to: email,
     from: process.env.EMAIL_FROM,
+    to: email,
     subject: "You're a Digital Heroes Winner! 🏆",
     html: baseTemplate(body)
   };
 
-  return sgMail.send(msg)
+  return resend.emails.send(msg)
     .then(() => {
       console.log('Winner email sent', { to: email });
     })
