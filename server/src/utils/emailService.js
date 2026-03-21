@@ -2,9 +2,17 @@ const nodemailer = require('nodemailer');
 
 const transporter = nodemailer.createTransport({
   service: 'gmail',
-  auth: { 
-    user: process.env.EMAIL_USER, 
+  auth: {
+    user: process.env.EMAIL_USER,
     pass: (process.env.EMAIL_PASS || '').replace(/\s/g, '') // Remove spaces from app password
+  }
+});
+
+transporter.verify((error, success) => {
+  if (error) {
+    console.error('SMTP verify failed:', error);
+  } else {
+    console.log('SMTP ready to send messages');
   }
 });
 
@@ -58,11 +66,19 @@ const sendOTPEmail = async (email, otp, type) => {
   };
 
   const config = configs[type] || configs.signup;
-  await transporter.sendMail({
+  return transporter.sendMail({
     from: `"Digital Heroes" <${process.env.EMAIL_USER}>`,
     to: email,
     subject: config.subject,
     html: baseTemplate(config.body)
+  })
+  .then(info => {
+    console.log('OTP email sent', { to: email, messageId: info.messageId, response: info.response });
+    return info;
+  })
+  .catch(err => {
+    console.error('OTP email send failed', { to: email, err });
+    throw err;
   });
 };
 
@@ -71,11 +87,19 @@ const sendDrawResultEmail = async (email, name, drawData) => {
     <p style="color:#9ca3af;margin:0 0 16px">Hi ${name}, the draw for ${drawData.month}/${drawData.year} has been published.</p>
     <p style="color:#9ca3af;margin:0 0 24px">Winning numbers: <strong style="color:#34d399">${drawData.numbers.join(' · ')}</strong></p>
     <p style="color:#9ca3af;margin:0">Log in to your dashboard to check your results.</p>`;
-  await transporter.sendMail({
+  return transporter.sendMail({
     from: `"Digital Heroes" <${process.env.EMAIL_USER}>`,
     to: email,
     subject: `Draw Results — ${drawData.month}/${drawData.year}`,
     html: baseTemplate(body)
+  })
+  .then(info => {
+    console.log('Draw result email sent', { to: email, messageId: info.messageId });
+    return info;
+  })
+  .catch(err => {
+    console.error('Draw result email send failed', { to: email, err });
+    throw err;
   });
 };
 
