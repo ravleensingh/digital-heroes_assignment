@@ -1,25 +1,13 @@
-const nodemailer = require('nodemailer');
+const sgMail = require('@sendgrid/mail');
 
-const transporter = nodemailer.createTransport({
-  host: 'smtp.gmail.com',
-  port: 465,
-  secure: true,
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: (process.env.EMAIL_PASS || '').replace(/\s/g, '') // Remove spaces from app password
-  },
-  connectionTimeout: 20000,
-  greetingTimeout: 20000,
-  socketTimeout: 20000
-});
+if (!process.env.SENDGRID_API_KEY) {
+  throw new Error('SENDGRID_API_KEY is missing in environment variables');
+}
+if (!process.env.EMAIL_FROM) {
+  throw new Error('EMAIL_FROM is missing in environment variables');
+}
 
-transporter.verify((error, success) => {
-  if (error) {
-    console.error('SMTP verify failed:', error);
-  } else {
-    console.log('SMTP ready to send messages');
-  }
-});
+sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
 const baseTemplate = (content) => `
 <!DOCTYPE html>
@@ -71,21 +59,69 @@ const sendOTPEmail = async (email, otp, type) => {
   };
 
   const config = configs[type] || configs.signup;
-  return transporter.sendMail({
-    from: `"Digital Heroes" <${process.env.EMAIL_USER}>`,
+  const msg = {
     to: email,
+    from: process.env.EMAIL_FROM,
     subject: config.subject,
     html: baseTemplate(config.body)
-  })
-  .then(info => {
-    console.log('OTP email sent', { to: email, messageId: info.messageId, response: info.response });
-    return info;
-  })
-  .catch(err => {
-    console.error('OTP email send failed', { to: email, err });
-    throw err;
-  });
+  };
+
+  return sgMail.send(msg)
+    .then(() => {
+      console.log('OTP email sent', { to: email });
+    })
+    .catch(err => {
+      console.error('OTP email send failed', { to: email, err });
+      throw err;
+    });
 };
+
+const sendDrawResultEmail = async (email, name, drawData) => {
+  const body = `<h2 style="color:#34d399;margin:0 0 16px">Monthly Draw Results Are In! 🏆</h2>
+    <p style="color:#9ca3af;margin:0 0 16px">Hi ${name}, the draw for ${drawData.month}/${drawData.year} has been published.</p>
+    <p style="color:#9ca3af;margin:0 0 24px">Winning numbers: <strong style="color:#34d399">${drawData.numbers.join(' · ')}</strong></p>
+    <p style="color:#9ca3af;margin:0">Log in to your dashboard to check your results.</p>`;
+
+  const msg = {
+    to: email,
+    from: process.env.EMAIL_FROM,
+    subject: `Draw Results — ${drawData.month}/${drawData.year}`,
+    html: baseTemplate(body)
+  };
+
+  return sgMail.send(msg)
+    .then(() => {
+      console.log('Draw result email sent', { to: email });
+    })
+    .catch(err => {
+      console.error('Draw result email send failed', { to: email, err });
+      throw err;
+    });
+};
+
+const sendWinnerEmail = async (email, name, prize) => {
+  const body = `<h2 style="color:#fbbf24;margin:0 0 16px">🎉 Congratulations, ${name}!</h2>
+    <p style="color:#9ca3af;margin:0 0 16px">You've won <strong style="color:#34d399">£${(prize / 100).toFixed(2)}</strong> in this month's Digital Heroes draw!</p>
+    <p style="color:#9ca3af;margin:0">Please log in to your dashboard to submit your verification proof and claim your prize.</p>`;
+
+  const msg = {
+    to: email,
+    from: process.env.EMAIL_FROM,
+    subject: "You're a Digital Heroes Winner! 🏆",
+    html: baseTemplate(body)
+  };
+
+  return sgMail.send(msg)
+    .then(() => {
+      console.log('Winner email sent', { to: email });
+    })
+    .catch(err => {
+      console.error('Winner email send failed', { to: email, err });
+      throw err;
+    });
+};
+
+module.exports = { sendOTPEmail, sendDrawResultEmail, sendWinnerEmail };
 
 const sendDrawResultEmail = async (email, name, drawData) => {
   const body = `<h2 style="color:#34d399;margin:0 0 16px">Monthly Draw Results Are In! 🏆</h2>
