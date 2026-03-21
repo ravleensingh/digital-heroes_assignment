@@ -122,38 +122,3 @@ const sendWinnerEmail = async (email, name, prize) => {
 };
 
 module.exports = { sendOTPEmail, sendDrawResultEmail, sendWinnerEmail };
-
-const sendDrawResultEmail = async (email, name, drawData) => {
-  const body = `<h2 style="color:#34d399;margin:0 0 16px">Monthly Draw Results Are In! 🏆</h2>
-    <p style="color:#9ca3af;margin:0 0 16px">Hi ${name}, the draw for ${drawData.month}/${drawData.year} has been published.</p>
-    <p style="color:#9ca3af;margin:0 0 24px">Winning numbers: <strong style="color:#34d399">${drawData.numbers.join(' · ')}</strong></p>
-    <p style="color:#9ca3af;margin:0">Log in to your dashboard to check your results.</p>`;
-  return transporter.sendMail({
-    from: `"Digital Heroes" <${process.env.EMAIL_USER}>`,
-    to: email,
-    subject: `Draw Results — ${drawData.month}/${drawData.year}`,
-    html: baseTemplate(body)
-  })
-  .then(info => {
-    console.log('Draw result email sent', { to: email, messageId: info.messageId });
-    return info;
-  })
-  .catch(err => {
-    console.error('Draw result email send failed', { to: email, err });
-    throw err;
-  });
-};
-
-const sendWinnerEmail = async (email, name, prize) => {
-  const body = `<h2 style="color:#fbbf24;margin:0 0 16px">🎉 Congratulations, ${name}!</h2>
-    <p style="color:#9ca3af;margin:0 0 16px">You've won <strong style="color:#34d399">£${(prize / 100).toFixed(2)}</strong> in this month's Digital Heroes draw!</p>
-    <p style="color:#9ca3af;margin:0">Please log in to your dashboard to submit your verification proof and claim your prize.</p>`;
-  await transporter.sendMail({
-    from: `"Digital Heroes" <${process.env.EMAIL_USER}>`,
-    to: email,
-    subject: "You're a Digital Heroes Winner! 🏆",
-    html: baseTemplate(body)
-  });
-};
-
-module.exports = { sendOTPEmail, sendDrawResultEmail, sendWinnerEmail };
