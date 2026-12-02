@@ -129,7 +129,7 @@ export default function CharitiesPage() {
         <div className="text-center mb-12 animate-slide-up">
           <p className="text-primary font-semibold text-sm uppercase tracking-widest mb-3">Make a Difference</p>
           <h1 className="section-title mb-4">Our Charity Partners</h1>
-          <p className="section-subtitle max-w-xl mx-auto">Every subscription supports a cause you believe in. Browse our verified charity partners and choose yours.</p>
+          <p className="section-subtitle max-w-xl mx-auto">Browse the charity records in this prototype and choose a preference. No donations are processed.</p>
         </div>
 
         {/* Filters */}

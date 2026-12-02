@@ -8,7 +8,7 @@ import { Check, Trophy, Zap, Star, Shield } from 'lucide-react';
 const FEATURES = [
   'Monthly prize draw entry',
   'Score tracking (5-score rolling)',
-  'Charity contribution of your choice',
+  'Choose a charity contribution preference',
   'Draw results & history',
   'Winner verification system',
   'Email notifications',
@@ -76,7 +76,7 @@ export default function SubscribePage() {
           <p className="text-primary font-semibold text-sm uppercase tracking-widest mb-3">Join Digital Heroes</p>
           <h1 className="text-4xl md:text-5xl font-black mb-4">Choose Your Plan</h1>
           <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            Every subscription enters you into the monthly draw and funds a charity you care about.
+            This demo simulates subscription activation. It does not process payments or transfer funds to charities.
           </p>
         </div>
 
@@ -143,14 +143,14 @@ export default function SubscribePage() {
           {/* Breakdown + CTA */}
           <div className="flex flex-col gap-4">
             <Card className="glass-strong">
-              <h3 className="font-bold mb-3">Your contribution breakdown</h3>
+              <h3 className="font-bold mb-3">Example plan allocation (demo only)</h3>
               <div className="flex flex-col gap-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Prize pool (30%)</span>
+                  <span className="text-muted-foreground">Simulated prize pool (30%)</span>
                   <span className="font-medium text-primary">£{(((selected?.amount || 0) * 0.30) / 100).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Charity (min 10%)</span>
+                  <span className="text-muted-foreground">Charity preference (min 10%)</span>
                   <span className="font-medium text-green-400">£{(((selected?.amount || 0) * 0.10) / 100).toFixed(2)}+</span>
                 </div>
                 <div className="flex justify-between">
@@ -161,12 +161,12 @@ export default function SubscribePage() {
             </Card>
 
             <Button onClick={handleSubscribe} loading={activating} className="w-full text-base py-4">
-              {user ? 'Activate Subscription' : 'Sign Up & Subscribe'}
+              {user ? 'Activate Demo Plan' : 'Create Account & Try Demo'}
             </Button>
 
             <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
               <Shield className="w-3.5 h-3.5" />
-              Instant activation · Cancel anytime from your dashboard
+              Demo activation only · No payment is processed
             </div>
           </div>
         </div>

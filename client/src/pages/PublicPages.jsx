@@ -8,8 +8,8 @@ export const HowItWorksPage = () => {
   const steps = [
     {
       icon: Star, step: '01', title: 'Subscribe to Digital Heroes',
-      desc: 'Choose a monthly or yearly plan. Your subscription funds the prize pool and your chosen charity. Cancel anytime.',
-      details: ['Monthly or yearly billing', 'Secure Stripe payment', 'Cancel anytime', 'Instant access after payment']
+      desc: 'Explore a monthly or yearly demo plan. Subscription activation is simulated; no payment is processed.',
+      details: ['Monthly or yearly plan options', 'No payment processor integrated', 'Activation is simulated', 'No charity funds are transferred']
     },
     {
       icon: Target, step: '02', title: 'Enter Your Golf Scores',
@@ -18,18 +18,18 @@ export const HowItWorksPage = () => {
     },
     {
       icon: Zap, step: '03', title: 'Monthly Draw',
-      desc: '5 numbers are drawn each month. Match 3, 4, or all 5 of your scores to win a share of the prize pool.',
-      details: ['5 numbers drawn monthly', '3-match: 25% of pool', '4-match: 35% of pool', '5-match: 40% (jackpot)']
+      desc: 'The prototype simulates five-number draws with three matching tiers; no cash prizes are paid.',
+      details: ['Five numbers per simulated draw', '3-match: 25% of example pool', '4-match: 35% of example pool', '5-match: 40% (example jackpot)']
     },
     {
       icon: Trophy, step: '04', title: 'Win & Verify',
-      desc: 'Winners are notified by email. Upload a screenshot of your scores from your golf platform to claim your prize.',
-      details: ['Email notification', 'Upload proof screenshot', 'Admin verification', 'Payment processed']
+      desc: 'The prototype supports email notifications and proof review, but it does not pay real prizes.',
+      details: ['Email notification when configured', 'Upload proof screenshot', 'Admin verification flow', 'No prize payout integration']
     },
     {
       icon: Heart, step: '05', title: 'Charity Impact',
-      desc: 'At least 10% of your subscription goes to your chosen charity. You can increase this percentage anytime.',
-      details: ['Minimum 10% contribution', 'Increase anytime', 'Choose from verified charities', 'Track your total impact']
+      desc: 'Choose a charity and contribution percentage preference. The prototype does not collect or transfer donations.',
+      details: ['Set a 10–100% preference', 'Change your preference', 'Choose from listed charities', 'No donations are processed']
     },
   ];
 
@@ -71,12 +71,12 @@ export const HowItWorksPage = () => {
 
         {/* Prize pool breakdown */}
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl font-bold text-center mb-8">Prize Pool Breakdown</h2>
+          <h2 className="text-2xl font-bold text-center mb-8">Example Prize Pool Breakdown</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
             {[
-              { tier: '5-Number Match', share: '40%', note: 'Jackpot — rolls over if unclaimed', color: 'border-yellow-400/30 bg-yellow-400/5', text: 'text-yellow-400' },
-              { tier: '4-Number Match', share: '35%', note: 'Split equally among winners', color: 'border-primary/30 bg-primary/5', text: 'text-primary' },
-              { tier: '3-Number Match', share: '25%', note: 'Split equally among winners', color: 'border-blue-400/30 bg-blue-400/5', text: 'text-blue-400' },
+              { tier: '5-Number Match', share: '40%', note: 'Example jackpot rollover rule', color: 'border-yellow-400/30 bg-yellow-400/5', text: 'text-yellow-400' },
+              { tier: '4-Number Match', share: '35%', note: 'Example allocation among winners', color: 'border-primary/30 bg-primary/5', text: 'text-primary' },
+              { tier: '3-Number Match', share: '25%', note: 'Example allocation among winners', color: 'border-blue-400/30 bg-blue-400/5', text: 'text-blue-400' },
             ].map(({ tier, share, note, color, text }) => (
               <div key={tier} className={`rounded-2xl border p-5 text-center ${color}`}>
                 <p className={`text-3xl font-black mb-1 ${text}`}>{share}</p>

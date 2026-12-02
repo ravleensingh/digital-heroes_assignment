@@ -13,7 +13,7 @@ export const Footer = () => (
             <span className="font-bold text-lg">Digital <span className="gradient-text">Heroes</span></span>
           </Link>
           <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
-            Golf meets charity. Play, win, and make a difference — every subscription supports causes that matter.
+            Golf score tracking, simulated draws, and charity selection in a demo. No payments or donations are processed.
           </p>
           <div className="flex items-center gap-3 mt-4">
             <a href="https://youtube.com/@DigitalMarketingHeroes" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors">
@@ -43,7 +43,7 @@ export const Footer = () => (
       </div>
       <div className="divider mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2">
         <p className="text-xs text-muted-foreground">© 2026 Digital Heroes · digitalheroes.co.in</p>
-        <p className="text-xs text-muted-foreground flex items-center gap-1">Made with <Heart className="w-3 h-3 text-destructive" /> for charity</p>
+        <p className="text-xs text-muted-foreground flex items-center gap-1">Made as a prototype <Heart className="w-3 h-3 text-destructive" /></p>
       </div>
     </div>
   </footer>

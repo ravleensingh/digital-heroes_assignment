@@ -137,6 +137,7 @@ export const VerifyEmailPage = () => {
 
   const [otp, setOtp] = useState('');
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
 
@@ -156,19 +157,29 @@ export const VerifyEmailPage = () => {
   };
 
   const handleResend = async () => {
+    setError('');
+    setNotice('');
+    if (!signupData.name || !signupData.password) {
+      setError('Restart signup to request a new verification code.');
+      return;
+    }
+
     setResending(true);
     try {
-      if (signupData.name && signupData.password) {
-        await authApi.signup(signupData);
-      }
-    } catch {}
-    finally { setResending(false); }
+      await authApi.signup(signupData);
+      setNotice('A new verification code was requested. Check your inbox and spam folder.');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setResending(false);
+    }
   };
 
   return (
     <AuthLayout title="Check your email" subtitle={`We sent a 6-digit code to ${email}`}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         {error && <div className="px-4 py-3 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-sm">{error}</div>}
+        {notice && <div className="px-4 py-3 rounded-xl bg-primary/10 border border-primary/20 text-primary text-sm">{notice}</div>}
         <Input label="Verification Code" placeholder="000000" value={otp} onChange={e => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))} maxLength={6} className="text-center text-2xl tracking-widest font-bold" required />
         <Button type="submit" loading={loading} className="w-full" disabled={otp.length !== 6}>Verify Email</Button>
         <p className="text-center text-sm text-muted-foreground">

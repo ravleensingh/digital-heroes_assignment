@@ -44,7 +44,7 @@ This platform transforms golf into a force for good by:
 - **MongoDB** - NoSQL database with Mongoose ODM
 - **JWT** - Authentication tokens
 - **bcryptjs** - Password hashing
-- **Nodemailer** - Email service
+- **Brevo** - Transactional email API for OTP and draw notifications
 - **Multer** - File uploads
 - **Helmet** - Security middleware
 - **CORS** - Cross-origin resource sharing
@@ -57,45 +57,34 @@ This platform transforms golf into a force for good by:
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18+ and npm
+- Node.js 20.19+ or 22.12+ and npm
 - MongoDB database (local or cloud)
-- Gmail account for email notifications (or configure alternative SMTP)
+- A Brevo account with a transactional-email API key and a verified sender
 
 ### Installation
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/digitalheroes.git
-   cd digitalheroes
+   git clone <repository-url> digital-heroes_assignment
+   cd digital-heroes_assignment
    ```
 
-2. **Install server dependencies**
+2. **Install dependencies**
    ```bash
-   cd server
-   npm install
+   cd server && npm ci
+   cd ../client && npm ci
+   cd ..
    ```
 
-3. **Install client dependencies**
+3. **Configure environment**
    ```bash
-   cd ../client
-   npm install
+   cp -n server/.env.example server/.env
+   cp -n client/.env.example client/.env
    ```
+   Set `MONGODB_URI`, distinct random `JWT_SECRET` and `JWT_REFRESH_SECRET` values, `BREVO_API_KEY`, and `EMAIL_FROM` in `server/.env`. In Brevo, generate a standard API key (not an MCP key) under **Settings → SMTP & API → API Keys & MCP**; choose restricted access with **Transactional email → All** and leave other resources disabled. The key is shown only once. Add and verify the sender under **Settings → Senders, Domains, IPs → Senders**. A custom domain you own is recommended for authentication and deliverability; free domains such as Gmail cannot be DNS-authenticated. See Brevo's [API key guide](https://help.brevo.com/hc/en-us/articles/40159485019794-Create-and-manage-your-API-keys), [API key permissions](https://help.brevo.com/hc/en-us/articles/40158277171474-About-API-key-permissions), [sender guide](https://help.brevo.com/hc/en-us/articles/208836149-Create-a-new-sender-From-name-and-From-email), and [domain authentication guide](https://help.brevo.com/hc/en-us/articles/12163873383186). Keep `.env` files private and never commit them.
+   The example uses local MongoDB; replace `MONGODB_URI` with your MongoDB Atlas connection string if using Atlas. Before running the optional `server/seed.js`, replace its development admin credentials and never use defaults in a public deployment.
 
-4. **Environment Setup**
-
-   Create `.env` file in server directory:
-   ```env
-   PORT=5000
-   MONGODB_URI=mongodb://localhost:27017/digitalheroes
-   JWT_SECRET=your-super-secret-jwt-key
-   EMAIL_USER=your-gmail@gmail.com
-   EMAIL_PASS=your-app-password
-   MONTHLY_AMOUNT=1999
-   YEARLY_AMOUNT=19999
-   FRONTEND_URL=http://localhost:5173
-   ```
-
-5. **Start the application**
+4. **Start the application**
 
    Terminal 1 - Start server:
    ```bash
@@ -109,9 +98,13 @@ This platform transforms golf into a force for good by:
    npm run dev
    ```
 
-6. **Access the application**
+5. **Access the application**
    - Frontend: http://localhost:5173
-   - Backend API: http://localhost:5000
+   - Backend health check: http://localhost:5000/api/health
+
+The Vite development server proxies `/api` and `/uploads` to the backend. `VITE_API_URL=/api` is the recommended local setting. If port 5173 is occupied, Vite selects another port; set `FRONTEND_URL` to that exact origin if making direct cross-origin API calls.
+
+> **Prototype limitation:** subscription activation and donation totals are simulated. This repository does not integrate Stripe or another payment processor and does not transfer money to charities. The member, charity, and prize-pool figures on the landing page are display copy, not verified platform metrics.
 
 ## 📊 Database Schema
 
@@ -185,13 +178,15 @@ This platform transforms golf into a force for good by:
 1. Push code to GitHub
 2. Connect repository to Vercel
 3. Set environment variables:
-   - `VITE_API_URL` - Backend API URL
+   - `VITE_API_URL` - Backend API URL including `/api` (for example, `https://your-backend.example/api`)
 
 ### Backend (Railway/Render)
 1. Create account on Railway or Render
 2. Connect GitHub repository
 3. Set environment variables (same as local .env)
 4. Deploy
+
+Set `FRONTEND_URL` to the deployed frontend's exact origin. Confirm that the frontend and backend deployment URLs are current before sharing them.
 
 ### Database (MongoDB Atlas)
 1. Create cluster on MongoDB Atlas
@@ -218,7 +213,7 @@ This platform transforms golf into a force for good by:
 
 ## 📝 License
 
-MIT License - see [LICENSE](LICENSE) file for details.
+No LICENSE file is currently included, so the repository does not specify a license.
 
 ## 🙏 Acknowledgments
 
@@ -264,7 +259,7 @@ digitalheroes/
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+No LICENSE file is currently included, so the repository does not specify a license.
 
 ## 🙏 Acknowledgments
 

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { charitiesApi, drawsApi, subscriptionsApi } from '@/api';
 import { Card, Badge, Skeleton } from '@/components/ui';
-import { Trophy, Heart, Zap, ArrowRight, Star, Users, DollarSign, Target, ChevronRight, Play } from 'lucide-react';
+import { Trophy, Heart, Zap, ArrowRight, Star, Target, ChevronRight, Play } from 'lucide-react';
 
 const HeroSection = () => (
   <section className="relative min-h-screen flex items-center overflow-hidden">
@@ -27,7 +27,7 @@ const HeroSection = () => (
         </h1>
 
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-slide-up leading-relaxed" style={{ animationDelay: '0.1s' }}>
-          Every score you enter enters you into our monthly draw. Every subscription funds a charity you believe in. This is golf with purpose.
+          Explore a golf-and-charity prototype: track Stableford scores, set a charity preference, and try simulated monthly draws. No payments or donations are processed.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up" style={{ animationDelay: '0.2s' }}>
@@ -42,9 +42,9 @@ const HeroSection = () => (
         {/* Trust indicators */}
         <div className="flex flex-wrap items-center justify-center gap-6 mt-14 animate-fade-in" style={{ animationDelay: '0.4s' }}>
           {[
-            { icon: Users, label: 'Active Members', value: '2,400+' },
-            { icon: Heart, label: 'Charities Supported', value: '12+' },
-            { icon: Trophy, label: 'Monthly Prize Pool', value: '£5,000+' },
+            { icon: Target, label: 'Recent Scores', value: '5' },
+            { icon: Trophy, label: 'Draw Match Tiers', value: '3' },
+            { icon: Heart, label: 'Charity Preference', value: '10–100%' },
           ].map(({ icon: Icon, label, value }) => (
             <div key={label} className="flex items-center gap-2 text-sm">
               <Icon className="w-4 h-4 text-primary" />
@@ -65,10 +65,10 @@ const HeroSection = () => (
 
 const HowItWorksSection = () => {
   const steps = [
-    { icon: Star, step: '01', title: 'Subscribe', desc: 'Choose monthly or yearly. A portion of every subscription goes to your chosen charity.' },
+    { icon: Star, step: '01', title: 'Choose a Plan', desc: 'Explore monthly or yearly demo plans. Activation is simulated; no money is collected.' },
     { icon: Target, step: '02', title: 'Enter Your Scores', desc: 'Log your last 5 Stableford scores. Your scores are your draw entries — the more you play, the better.' },
-    { icon: Zap, step: '03', title: 'Monthly Draw', desc: 'Every month, 5 numbers are drawn. Match 3, 4, or all 5 to win your share of the prize pool.' },
-    { icon: Heart, step: '04', title: 'Charity Impact', desc: 'At least 10% of your subscription goes directly to your chosen charity. You can give more.' },
+    { icon: Zap, step: '03', title: 'Simulated Draw', desc: 'Explore the three match tiers in the prototype. No real prizes are paid.' },
+    { icon: Heart, step: '04', title: 'Charity Preference', desc: 'Choose a charity and contribution percentage. The prototype records preferences but does not transfer donations.' },
   ];
 
   return (
@@ -77,7 +77,7 @@ const HowItWorksSection = () => {
         <div className="text-center mb-14">
           <p className="text-primary font-semibold text-sm uppercase tracking-widest mb-3">Simple & Transparent</p>
           <h2 className="section-title mb-4">How Digital Heroes Works</h2>
-          <p className="section-subtitle max-w-xl mx-auto">Four steps to play, win, and make a real difference in the world.</p>
+          <p className="section-subtitle max-w-xl mx-auto">A prototype for score tracking, simulated draws, and recording charity preferences.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map(({ icon: Icon, step, title, desc }, i) => (
@@ -112,7 +112,7 @@ const PrizePoolSection = () => {
         <div className="text-center mb-14">
           <p className="text-primary font-semibold text-sm uppercase tracking-widest mb-3">Monthly Draw</p>
           <h2 className="section-title mb-4">Prize Pool Distribution</h2>
-          <p className="section-subtitle max-w-xl mx-auto">30% of all subscription revenue goes into the monthly prize pool, split across three tiers.</p>
+          <p className="section-subtitle max-w-xl mx-auto">Example allocation settings for the simulated prize pool; these are not based on live revenue.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
           {tiers.map(({ match, share, jackpot, color, textColor }) => (
@@ -125,7 +125,7 @@ const PrizePoolSection = () => {
           ))}
         </div>
         <p className="text-center text-sm text-muted-foreground mt-6">
-          Jackpot rolls over to next month if no 5-number match is found. Prizes split equally among multiple winners in the same tier.
+          Prototype rules roll an unmatched jackpot into the next simulated draw. Example prizes are not paid.
         </p>
       </div>
     </section>
@@ -183,7 +183,7 @@ const CTASection = () => (
           </div>
           <h2 className="text-4xl md:text-5xl font-black mb-4">Ready to be a Hero?</h2>
           <p className="text-xl text-muted-foreground max-w-xl mx-auto mb-8">
-            Join thousands of golfers making a difference. Subscribe today and enter this month's draw.
+            Explore the prototype. Account, subscription, and prize workflows are demonstrations only; no payments or charity transfers occur.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/subscribe" className="btn-primary text-base px-8 py-4">

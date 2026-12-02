@@ -1,13 +1,55 @@
-const { Resend } = require('resend');
+const BREVO_EMAIL_API_URL = 'https://api.brevo.com/v3/smtp/email';
 
-if (!process.env.RESEND_API_KEY) {
-  throw new Error('RESEND_API_KEY is missing in environment variables');
-}
-if (!process.env.EMAIL_FROM) {
-  throw new Error('EMAIL_FROM is missing in environment variables');
-}
+const parseSender = (from) => {
+  if (!from) throw new Error('EMAIL_FROM is missing in environment variables');
+  const match = from.match(/^\s*(.*?)\s*<([^<>]+)>\s*$/);
+  if (!match) return { email: from.trim() };
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+  const name = match[1].trim().replace(/^["']|["']$/g, '');
+  return { ...(name && { name }), email: match[2].trim() };
+};
+
+const sendEmail = async (message, label) => {
+  const apiKey = process.env.BREVO_API_KEY;
+  if (!apiKey) throw new Error('BREVO_API_KEY is missing in environment variables');
+
+  const response = await fetch(BREVO_EMAIL_API_URL, {
+    method: 'POST',
+    headers: {
+      accept: 'application/json',
+      'api-key': apiKey,
+      'content-type': 'application/json'
+    },
+    body: JSON.stringify({
+      sender: parseSender(process.env.EMAIL_FROM),
+      to: [{ email: message.to }],
+      subject: message.subject,
+      htmlContent: message.html
+    })
+  });
+
+  const responseText = await response.text();
+  let result = null;
+  if (responseText) {
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      result = { message: responseText };
+    }
+  }
+
+  if (!response.ok) {
+    const errorMessage = result?.message || result?.code || `HTTP ${response.status}`;
+    console.error(`${label} email send failed`, {
+      statusCode: response.status,
+      message: errorMessage
+    });
+    throw new Error(`Brevo rejected the email: ${errorMessage}`);
+  }
+
+  console.log(`${label} email accepted`, { messageId: result?.messageId });
+  return result;
+};
 
 const baseTemplate = (content) => `
 <!DOCTYPE html>
@@ -66,14 +108,7 @@ const sendOTPEmail = async (email, otp, type) => {
     html: baseTemplate(config.body)
   };
 
-  return resend.emails.send(msg)
-    .then(() => {
-      console.log('OTP email sent', { to: email });
-    })
-    .catch(err => {
-      console.error('OTP email send failed', { to: email, err });
-      throw err;
-    });
+  return sendEmail(msg, 'OTP');
 };
 
 const sendDrawResultEmail = async (email, name, drawData) => {
@@ -89,14 +124,7 @@ const sendDrawResultEmail = async (email, name, drawData) => {
     html: baseTemplate(body)
   };
 
-  return resend.emails.send(msg)
-    .then(() => {
-      console.log('Draw result email sent', { to: email });
-    })
-    .catch(err => {
-      console.error('Draw result email send failed', { to: email, err });
-      throw err;
-    });
+  return sendEmail(msg, 'Draw result');
 };
 
 const sendWinnerEmail = async (email, name, prize) => {
@@ -111,14 +139,7 @@ const sendWinnerEmail = async (email, name, prize) => {
     html: baseTemplate(body)
   };
 
-  return resend.emails.send(msg)
-    .then(() => {
-      console.log('Winner email sent', { to: email });
-    })
-    .catch(err => {
-      console.error('Winner email send failed', { to: email, err });
-      throw err;
-    });
+  return sendEmail(msg, 'Winner');
 };
 
 module.exports = { sendOTPEmail, sendDrawResultEmail, sendWinnerEmail };
